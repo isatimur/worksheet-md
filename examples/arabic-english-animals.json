@@ -1,0 +1,42 @@
+{
+  "$schema": "../schema/worksheet-md.schema.json",
+  "title": "الحيوانات · Animals",
+  "subject": "اللغة الإنجليزية",
+  "level": "الصف الثاني",
+  "instructions": "اقرأ كل كلمة بصوت عالٍ، ثم أكمل التمارين.",
+  "seed": 12,
+  "theme": "playful",
+  "paper": "a4",
+  "lang": "ar",
+  "footer": "مدرسة النخيل الابتدائية",
+  "sections": [
+    {
+      "kind": "matching",
+      "title": "صِل الكلمة بمعناها",
+      "instructions": "ارسم خطًا من الكلمة العربية إلى الكلمة الإنجليزية.",
+      "pairs": [
+        { "left": "قطة", "right": "cat" },
+        { "left": "كلب", "right": "dog" },
+        { "left": "حصان", "right": "horse" },
+        { "left": "بقرة", "right": "cow" },
+        { "left": "سمكة", "right": "fish" },
+        { "left": "طائر", "right": "bird" }
+      ]
+    },
+    {
+      "kind": "word-search",
+      "title": "ابحث عن الحيوانات",
+      "instructions": "الكلمات من اليمين إلى اليسار أو من الأعلى إلى الأسفل.",
+      "words": ["قطة", "كلب", "حصان", "بقرة", "سمكة", "أسد", "طائر"],
+      "size": 8,
+      "directions": "easy"
+    },
+    {
+      "kind": "tracing",
+      "title": "تتبّع ثم اكتب",
+      "instructions": "تتبّع الكلمات ثم اكتبها على السطر.",
+      "lines": ["cat  dog  fish"],
+      "copies": 1
+    }
+  ]
+}

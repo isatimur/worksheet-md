@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>worksheet-md social preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Instrument+Sans:wght@400;500;600&amp;family=Shantell+Sans:wght@500;700&amp;display=swap">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1280px; height: 640px; overflow: hidden; }
+  body {
+    position: relative; color: #14161b; font-family: "Instrument Sans", system-ui, sans-serif;
+    background-color: #fbfbf7;
+    background-image: linear-gradient(#e4ebf2 1px, transparent 1px), linear-gradient(90deg, #e4ebf2 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+  .copy { position: absolute; left: 76px; top: 0; bottom: 0; width: 610px; display: flex; flex-direction: column; justify-content: center; gap: 24px; }
+  .name { display: flex; align-items: center; gap: 14px; font: 800 34px/1 "Bricolage Grotesque", system-ui, sans-serif; letter-spacing: -.02em; }
+  .name svg { width: 52px; height: 52px; }
+  h1 { font: 800 62px/1.02 "Bricolage Grotesque", system-ui, sans-serif; letter-spacing: -.035em; }
+  mark { color: inherit; background: linear-gradient(176deg, transparent 0 46%, #ffd43b 46% 90%, transparent 90%); }
+  .tags { display: flex; gap: 14px; font: 600 20px/1 "Instrument Sans", system-ui, sans-serif; }
+  .tags span { border: 2px solid #14161b; background: #fff; padding: 9px 14px; border-radius: 999px; box-shadow: 3px 3px 0 #d8342a; }
+  .sheet { position: absolute; width: 330px; background: #fff; box-shadow: 0 2px 4px rgba(0,0,0,.08), 0 28px 56px rgba(0,0,0,.2); }
+  .key { right: 56px; top: 34px; transform: rotate(5deg); }
+  .front { right: 300px; top: 120px; transform: rotate(-4deg); }
+  .note { position: absolute; font: 700 26px/1.1 "Shantell Sans", cursive; color: #d8342a; }
+  .note-key { right: 70px; top: 548px; transform: rotate(-3deg); }
+  .rule { position: absolute; left: 0; right: 0; bottom: 0; height: 12px; background: #14161b; }
+</style>
+</head>
+<body>
+  <div class="copy">
+    <div class="name"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="14" fill="#ffd43b"/><rect x="15" y="10" width="30" height="40" rx="3" fill="#fff" stroke="#14161b" stroke-width="3"/><path d="M21 21h18M21 28h12" stroke="#14161b" stroke-width="3" stroke-linecap="round"/><path d="M27 41l8 8 19-24" fill="none" stroke="#d8342a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>worksheet-md</div>
+    <h1>Ask for a worksheet. Get the page and its <mark>answer key</mark>.</h1>
+    <div class="tags"><span>agent skill</span><span>5 themes</span><span>A4 · Letter</span><span>MIT</span></div>
+  </div>
+  <img class="sheet key" src="../../site/shots/spanish-animals-key.jpg" alt="">
+  <img class="sheet front" src="../../site/shots/spanish-animals.jpg" alt="">
+  <p class="note note-key">the answer key, done for you</p>
+  <div class="rule"></div>
+</body>
+</html>

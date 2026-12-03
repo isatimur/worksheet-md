@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace-manifest.json",
+  "name": "worksheet-md",
+  "owner": {
+    "name": "Timur Isachenko",
+    "url": "https://github.com/isatimur"
+  },
+  "description": "Ask for a worksheet for your class, get a printable page and its answer key. Install via /plugin marketplace add isatimur/worksheet-md or npx skills add isatimur/worksheet-md.",
+  "plugins": [
+    {
+      "name": "worksheet-md",
+      "source": "./",
+      "description": "worksheet-md skill: a request for a worksheet → JSON → validate → theme previews → one print-ready HTML file with its answer key.",
+      "homepage": "https://isatimur.github.io/worksheet-md/",
+      "license": "MIT",
+      "keywords": ["worksheet", "teacher", "printable", "answer-key", "agent-skill"]
+    }
+  ]
+}

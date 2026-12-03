@@ -1,0 +1,38 @@
+{
+  "$schema": "../schema/worksheet-md.schema.json",
+  "title": "Times and share",
+  "subject": "Maths",
+  "level": "Year 4 · Maple Group",
+  "instructions": "Multiply, then share. Every sharing answer is a whole number.",
+  "seed": 408,
+  "theme": "classic",
+  "paper": "letter",
+  "dyslexia": true,
+  "footer": "Riverside Learning Centre",
+  "sections": [
+    {
+      "kind": "arithmetic",
+      "title": "Multiply",
+      "operations": ["x"],
+      "count": 9,
+      "min": 2,
+      "max": 10,
+      "columns": 3
+    },
+    {
+      "kind": "arithmetic",
+      "title": "Share equally",
+      "operations": ["/"],
+      "count": 6,
+      "min": 2,
+      "max": 10,
+      "columns": 3
+    },
+    {
+      "kind": "number-line",
+      "title": "Count in fours",
+      "instructions": "Fill in the missing numbers.",
+      "lines": [{ "start": 0, "end": 40, "step": 4, "blanks": [8, 20, 28, 36] }]
+    }
+  ]
+}

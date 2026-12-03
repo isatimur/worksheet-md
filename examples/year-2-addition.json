@@ -1,0 +1,57 @@
+{
+  "$schema": "../schema/worksheet-md.schema.json",
+  "title": "Adding to 20",
+  "subject": "Maths",
+  "level": "Year 2 · Oak Class",
+  "instructions": "Take your time. Use the number line if it helps you count on.",
+  "seed": 2026,
+  "theme": "playful",
+  "paper": "a4",
+  "footer": "Hollybrook Primary · Week 6",
+  "sections": [
+    {
+      "kind": "arithmetic",
+      "title": "Quick sums",
+      "instructions": "Add the two numbers.",
+      "operations": ["+"],
+      "count": 12,
+      "min": 1,
+      "max": 10,
+      "maxAnswer": 20,
+      "carrying": "none",
+      "columns": 3
+    },
+    {
+      "kind": "arithmetic",
+      "title": "Column addition",
+      "instructions": "Add the ones first, then the tens.",
+      "operations": ["+"],
+      "count": 5,
+      "min": 10,
+      "max": 49,
+      "carrying": "always",
+      "layout": "column",
+      "columns": 5
+    },
+    {
+      "kind": "number-line",
+      "title": "Jump along",
+      "instructions": "Follow the jump, then write where you land. Fill in the missing numbers.",
+      "lines": [
+        { "start": 0, "end": 20, "step": 1, "jump": { "from": 6, "by": 5 } },
+        { "start": 0, "end": 20, "step": 2, "hide": 4 }
+      ]
+    },
+    {
+      "kind": "fill-blank",
+      "title": "Number facts",
+      "instructions": "Write the missing number.",
+      "wordBank": false,
+      "items": [
+        { "text": "8 + ___ = 10", "answer": "2" },
+        { "text": "___ + 7 = 15", "answer": "8" },
+        { "text": "Double 6 is ___.", "answer": "12" }
+      ]
+    }
+  ]
+}

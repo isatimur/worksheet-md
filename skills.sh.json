@@ -1,0 +1,10 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "groupings": [
+    {
+      "title": "Worksheet",
+      "description": "Ask for a worksheet for your class, get a printable page and its answer key.",
+      "skills": ["worksheet-md"]
+    }
+  ]
+}

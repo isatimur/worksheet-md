@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>worksheet-md · Ask for a worksheet for your class, get a printable page and its answer key.</title>
+<meta name="description" content="Ask for a worksheet for your class, get a printable page and its answer key. Maths drills, word searches, crosswords, clocks and fractions in five themes. An open-source agent skill and zero-dependency Node CLI.">
+<link rel="canonical" href="https://isatimur.github.io/worksheet-md/">
+<meta name="theme-color" content="#fbfbf7">
+<meta property="og:type" content="website">
+<meta property="og:title" content="worksheet-md">
+<meta property="og:description" content="Ask for a worksheet for your class, get a printable page and its answer key.">
+<meta property="og:url" content="https://isatimur.github.io/worksheet-md/">
+<meta property="og:image" content="https://isatimur.github.io/worksheet-md/og.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="worksheet-md: a Spanish word search worksheet and its answer key with the words highlighted.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Instrument+Sans:wght@400;500;600&amp;family=Shantell+Sans:wght@500;700&amp;display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top-row">
+    <a class="wordmark" href="./" aria-label="worksheet-md home"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="14" fill="#ffd43b"/><rect x="15" y="10" width="30" height="40" rx="3" fill="#fff" stroke="#14161b" stroke-width="3"/><path d="M21 21h18M21 28h12" stroke="#14161b" stroke-width="3" stroke-linecap="round"/><path d="M27 41l8 8 19-24" fill="none" stroke="#d8342a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>worksheet-md</a>
+    <nav aria-label="Sections">
+      <ul class="nav">
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#themes">Themes</a></li>
+        <li><a href="#examples">Examples</a></li>
+        <li><a href="#install">Install</a></li>
+        <li><a href="https://github.com/isatimur/worksheet-md">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero graph">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Open-source agent skill · free for every classroom</p>
+        <h1>Ask for a worksheet for your class, get a printable page and its <mark>answer key</mark>.</h1>
+        <p class="lede">Tell your coding agent what the class needs. It writes the sheet, the engine works out the sums, grids and clocks, and you get one file to print: the worksheet first, the answer key after.</p>
+        <div class="cta">
+          <a class="btn" href="#install">Install the skill</a>
+          <a class="btn btn-quiet" href="#examples">See the examples</a>
+        </div>
+        <p class="one-liner"><code>npx skills add isatimur/worksheet-md</code></p>
+      </div>
+      <div class="hero-art">
+        <a class="sheet sheet-back" href="examples/spanish-animals-classic.html"><img src="shots/spanish-animals.jpg" width="993" height="1404" alt="A Spanish worksheet called Los animales in the classic theme: a 12 by 12 word search, a matching exercise and four multiple-choice questions"></a>
+        <a class="sheet sheet-front" href="examples/spanish-animals-classic.html"><img src="shots/spanish-animals-key.jpg" width="993" height="1405" alt="The answer key for the same worksheet: every animal word ringed in yellow in the letter grid, with the matching and multiple-choice answers"></a>
+        <p class="note note-key" aria-hidden="true"><svg viewBox="0 0 120 60"><path d="M110 52C80 48 44 36 18 12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M16 28L16 10L33 13" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>the answer key, done for you</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="how" aria-labelledby="how-title">
+    <div class="wrap">
+      <p class="kicker">How it works</p>
+      <h2 id="how-title">Three steps, one file to print.</h2>
+      <ol class="steps">
+        <li>
+          <h3>Ask</h3>
+          <p class="say">“A Year 2 sheet on adding to 20, with a number line, for Monday.”</p>
+          <p>The agent asks only for what it does not know yet: the level, the topic, how many questions.</p>
+        </li>
+        <li>
+          <h3>Check</h3>
+          <p>The agent writes a small JSON file. The engine builds the sums, word searches, crosswords and clocks from a seed, and checks every field. A word that cannot fit gets a clear message.</p>
+        </li>
+        <li>
+          <h3>Print</h3>
+          <p>You pick a theme and open one HTML file. The worksheet prints first, with a name, date and score line. The answer key follows on its own page.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="kinds-title">
+    <div class="wrap">
+      <p class="kicker">On the sheet</p>
+      <h2 id="kinds-title">Ten kinds of exercise. The engine does the fiddly ones.</h2>
+      <ul class="kinds">
+        <li><b>Arithmetic</b> Sums in rows or columns. No negative answers unless you ask, and division always comes out whole.</li>
+        <li><b>Word search</b> Up to eight directions. Filler letters from the words’ own alphabet: Ñ in Spanish, ة in Arabic.</li>
+        <li><b>Crossword</b> One connected grid, numbered in reading order. Every word sits exactly at its number.</li>
+        <li><b>Clocks</b> Read the time or draw the hands. The hour hand moves with the minutes, as on a real clock.</li>
+        <li><b>Fractions</b> Shaded pies and bars to name, or blank ones to shade.</li>
+        <li><b>Number lines</b> Missing numbers and jumps, with whole or decimal steps.</li>
+        <li><b>Fill in the blanks</b> With a shuffled word bank, or without.</li>
+        <li><b>Matching</b> Two columns to join with a line.</li>
+        <li><b>Multiple choice</b> Lettered bubbles to circle.</li>
+        <li><b>Handwriting</b> Dotted letters on four guide lines, in Latin or Arabic script.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="access-title">
+    <div class="wrap access">
+      <div class="access-copy">
+        <p class="kicker">For every learner</p>
+        <h2 id="access-title">Large print, dyslexia mode and any script.</h2>
+        <ul class="ticks">
+          <li><b>Large print</b> makes text, answer boxes, grids and clocks bigger.</li>
+          <li><b>Dyslexia mode</b> uses Lexend, wider spacing, no italics and cream paper.</li>
+          <li><b>Any language.</b> Arabic and Hebrew pages read right to left. Labels come in English, Portuguese, Spanish, French and Arabic, and you can set your own.</li>
+          <li><b>Same seed, same sheet.</b> Change the seed for a fresh version with the same settings.</li>
+          <li><b>A4 or US Letter.</b> Long sheets flow onto a second page between questions, never through one.</li>
+        </ul>
+      </div>
+      <div class="access-shots">
+        <figure>
+          <a href="examples/times-tables-dyslexia-classic.html"><img src="shots/times-tables-dyslexia.jpg" width="1020" height="1320" loading="lazy" alt="A multiplication and division worksheet in dyslexia mode: Lexend type with wide spacing on cream paper"></a>
+          <figcaption>Dyslexia mode, US Letter</figcaption>
+        </figure>
+        <figure>
+          <a href="examples/arabic-english-animals-playful.html"><img src="shots/arabic-english-animals.jpg" width="993" height="1404" loading="lazy" alt="An Arabic and English animals worksheet that reads right to left: matching, an Arabic word search and English handwriting practice"></a>
+          <figcaption>Arabic, right to left</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="themes" class="band graph" aria-labelledby="themes-title">
+    <div class="wrap">
+      <p class="kicker">Themes</p>
+      <h2 id="themes-title">One worksheet, five looks.</h2>
+      <p class="section-lede">The same Spanish sheet in every theme. Each has its own type, colour and layout. Every image is real output from the engine.</p>
+      <div class="themes">
+        <figure>
+          <a href="examples/spanish-animals-classic.html"><img src="shots/theme-classic.jpg" width="993" height="1404" loading="lazy" alt="Classic theme: navy ink, a red margin rule and slab-serif headings"></a>
+          <figcaption><b>classic</b> The exercise book: navy ink, a red margin rule.</figcaption>
+        </figure>
+        <figure>
+          <a href="examples/spanish-animals-playful.html"><img src="shots/theme-playful.jpg" width="993" height="1404" loading="lazy" alt="Playful theme: a sky and sun wave across the top, rounded headings and coloured number pebbles"></a>
+          <figcaption><b>playful</b> The crayon box, for ages 4 to 8.</figcaption>
+        </figure>
+        <figure>
+          <a href="examples/spanish-animals-minimal.html"><img src="shots/theme-minimal.jpg" width="993" height="1404" loading="lazy" alt="Minimal theme: hairline rules, numbered sections and monospaced labels in black with one blue accent"></a>
+          <figcaption><b>minimal</b> A Swiss study sheet for older students.</figcaption>
+        </figure>
+        <figure>
+          <a href="examples/spanish-animals-chalkboard.html"><img src="shots/theme-chalkboard.jpg" width="993" height="1404" loading="lazy" alt="Chalkboard theme: chalk-white handwriting on a green board in a wooden frame"></a>
+          <figcaption><b>chalkboard</b> For screens and projectors.</figcaption>
+        </figure>
+        <figure>
+          <a href="examples/spanish-animals-montessori.html"><img src="shots/theme-montessori.jpg" width="993" height="1404" loading="lazy" alt="Montessori calm theme: soft serif headings, sage accents and a thin rounded frame"></a>
+          <figcaption><b>montessori</b> Quiet and airy, sage and dusty blue.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="examples" aria-labelledby="examples-title">
+    <div class="wrap">
+      <p class="kicker">Examples</p>
+      <h2 id="examples-title">Seven sheets to open, print or copy.</h2>
+      <p class="section-lede">The schools and teachers are made up. Open a sheet to see the answer key on the page after it. The JSON for each one is in the repository.</p>
+      <ul class="examples">
+        <li><a href="examples/year-2-addition-playful.html"><img src="shots/year-2-addition.jpg" width="993" height="1404" loading="lazy" alt="Adding to 20: quick sums, column addition with carrying, number lines and number facts in the playful theme"><b>Adding to 20</b><span>Year 2 · English · playful</span></a></li>
+        <li><a href="examples/spanish-animals-classic.html"><img src="shots/spanish-animals.jpg" width="993" height="1404" loading="lazy" alt="Los animales: a Spanish word search, matching and multiple choice in the classic theme"><b>Los animales</b><span>Year 5 · Spanish · classic</span></a></li>
+        <li><a href="examples/science-crossword-minimal.html"><img src="shots/science-crossword.jpg" width="993" height="1404" loading="lazy" alt="Science review: a ten-word crossword about Earth, space and matter, and four multiple-choice questions in the minimal theme"><b>Science review</b><span>Year 7 · English · minimal</span></a></li>
+        <li><a href="examples/telling-time-pt-montessori.html"><img src="shots/telling-time-pt.jpg" width="993" height="1404" loading="lazy" alt="Que horas são: eight clocks to read and four to draw hands on, in Portuguese, in the Montessori calm theme"><b>Que horas são?</b><span>2.º ano · Portuguese · montessori</span></a></li>
+        <li><a href="examples/fractions-chalkboard.html"><img src="shots/fractions.jpg" width="993" height="1404" loading="lazy" alt="Fractions of a whole: eight shaded circles to name and four bars to shade on a chalkboard"><b>Fractions of a whole</b><span>Year 4 · English · chalkboard</span></a></li>
+        <li><a href="examples/arabic-english-animals-playful.html"><img src="shots/arabic-english-animals.jpg" width="993" height="1404" loading="lazy" alt="Arabic and English animals: matching, an Arabic word search and English tracing, right to left"><b>الحيوانات · Animals</b><span>Grade 2 · Arabic and English · playful</span></a></li>
+        <li><a href="examples/times-tables-dyslexia-classic.html"><img src="shots/times-tables-dyslexia.jpg" width="1020" height="1320" loading="lazy" alt="Times and share: multiplication, whole-number division and counting in fours, in dyslexia mode"><b>Times and share</b><span>Year 4 · English · dyslexia mode</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="install" class="band" aria-labelledby="install-title">
+    <div class="wrap">
+      <p class="kicker">Install</p>
+      <h2 id="install-title">Add it to your agent.</h2>
+      <div class="install">
+        <div>
+          <h3>Claude Code plugin</h3>
+          <pre><code>/plugin marketplace add isatimur/worksheet-md
+/plugin install worksheet-md@worksheet-md</code></pre>
+        </div>
+        <div>
+          <h3>Any agent, via skills.sh</h3>
+          <pre><code>npx skills add isatimur/worksheet-md</code></pre>
+        </div>
+        <div>
+          <h3>Command line</h3>
+          <pre><code>npx github:isatimur/worksheet-md render worksheet.json</code></pre>
+        </div>
+      </div>
+      <p class="note-plain">Node 20 or newer. No other dependencies. Playwright is optional, for PDF export.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-row">
+    <p class="wordmark">worksheet-md</p>
+    <p>Open source under the MIT licence. <a href="https://github.com/isatimur/worksheet-md">Source on GitHub</a>.</p>
+    <p>More agent skills: <a href="https://github.com/isatimur/presentation-md">presentation-md</a>, <a href="https://github.com/isatimur/menu-md">menu-md</a>, <a href="https://github.com/isatimur/invoice-md">invoice-md</a>, <a href="https://github.com/isatimur/certificate-md">certificate-md</a>.</p>
+  </div>
+</footer>
+</body>
+</html>

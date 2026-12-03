@@ -1,0 +1,37 @@
+{
+  "$schema": "../schema/worksheet-md.schema.json",
+  "title": "Que horas são?",
+  "subject": "Matemática",
+  "level": "2.º ano · Turma B",
+  "instructions": "Olha com atenção para os dois ponteiros. O ponteiro pequeno mostra as horas e o grande mostra os minutos.",
+  "seed": 315,
+  "theme": "montessori",
+  "paper": "a4",
+  "lang": "pt-PT",
+  "footer": "Escola Básica do Vale Verde",
+  "sections": [
+    {
+      "kind": "clock",
+      "title": "Lê o relógio",
+      "instructions": "Escreve a hora que cada relógio mostra.",
+      "count": 8,
+      "precision": "quarter",
+      "mode": "read"
+    },
+    {
+      "kind": "clock",
+      "title": "Desenha os ponteiros",
+      "instructions": "Desenha o ponteiro das horas e o ponteiro dos minutos.",
+      "times": ["3:00", "9:30", "6:15", "12:45"],
+      "mode": "draw"
+    },
+    {
+      "kind": "multiple-choice",
+      "title": "Pensa um pouco",
+      "questions": [
+        { "question": "Quantos minutos tem uma hora?", "choices": ["30", "60", "100"], "answer": "60" },
+        { "question": "Meia hora são…", "choices": ["15 minutos", "30 minutos", "45 minutos"], "answer": "30 minutos" }
+      ]
+    }
+  ]
+}

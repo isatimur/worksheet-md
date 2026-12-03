@@ -1,0 +1,46 @@
+{
+  "$schema": "../schema/worksheet-md.schema.json",
+  "title": "Los animales",
+  "subject": "Spanish",
+  "level": "Year 5 · Beginners",
+  "instructions": "Say each word out loud as you find it.",
+  "seed": 51,
+  "theme": "classic",
+  "paper": "a4",
+  "footer": "Mrs Okafor · Spanish club",
+  "sections": [
+    {
+      "kind": "word-search",
+      "title": "Busca los animales",
+      "instructions": "Find the Spanish words. They go across, down or on a slant.",
+      "words": ["perro", "gato", "pájaro", "caballo", "conejo", "tortuga", "oveja", "vaca", "cerdo", "pato", "araña", "ratón"],
+      "size": 12,
+      "directions": "medium"
+    },
+    {
+      "kind": "matching",
+      "title": "Match the words",
+      "instructions": "Draw a line from each Spanish word to its English meaning.",
+      "pairs": [
+        { "left": "el perro", "right": "the dog" },
+        { "left": "el gato", "right": "the cat" },
+        { "left": "la vaca", "right": "the cow" },
+        { "left": "el caballo", "right": "the horse" },
+        { "left": "la oveja", "right": "the sheep" },
+        { "left": "el ratón", "right": "the mouse" }
+      ]
+    },
+    {
+      "kind": "multiple-choice",
+      "title": "Choose the meaning",
+      "instructions": "Circle the right answer.",
+      "shuffle": true,
+      "questions": [
+        { "question": "la tortuga", "choices": ["the tortoise", "the rabbit", "the duck"], "answer": "the tortoise" },
+        { "question": "el conejo", "choices": ["the pig", "the rabbit", "the bird"], "answer": "the rabbit" },
+        { "question": "el pato", "choices": ["the duck", "the spider", "the cat"], "answer": "the duck" },
+        { "question": "la araña", "choices": ["the sheep", "the horse", "the spider"], "answer": "the spider" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-fit="pending">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Times and share</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cabin+Sketch:wght@400;700&amp;family=Patrick+Hand&amp;family=Lexend:wght@400;500;600;700&amp;display=swap">
+<style>
+@page{size:215.9mm 279.4mm;margin:0}
+:root{--w:215.9mm;--h:279.4mm}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact;-webkit-text-size-adjust:100%}
+body{background:#d8dad4;display:flex;flex-direction:column;align-items:center;gap:32px;padding:32px 12px}
+.doc,.part{display:flex;flex-direction:column;align-items:center;gap:32px}
+.doc{--fs:11;--paper-art:none}
+.doc.dx{--fs:12.5}
+.doc.lp{--fs:15}
+.page{position:relative;flex:none;width:var(--w);height:var(--h);overflow:hidden;display:flex;flex-direction:column;
+  padding:var(--pad-t,13mm) var(--pad-x,14mm) var(--pad-b,8mm);background-color:var(--paper);background-image:var(--paper-art);color:var(--ink);
+  font-family:var(--f-body);font-size:calc(var(--fs)*var(--fs-k,1)*var(--fit,1)*1pt);line-height:1.4;overflow-wrap:break-word;
+  box-shadow:0 1px 2px rgba(0,0,0,.08),0 16px 40px rgba(0,0,0,.16)}
+.page>*{position:relative}
+.page-body{flex:1 1 auto;min-height:0;overflow:hidden;display:flex;flex-direction:column;gap:var(--gap,1.5em)}
+.page-body>*{flex:none}
+.page-foot{flex:none;display:flex;justify-content:space-between;gap:1em;font-size:.7em;color:var(--soft);padding-top:.9em}
+.page-no{font-family:var(--f-num);letter-spacing:.06em}
+
+.sheet-head{flex:none;margin-bottom:1.5em}
+.sh-meta{display:flex;flex-wrap:wrap;gap:.7em;font-size:.74em;font-weight:600;text-transform:uppercase;letter-spacing:.14em;color:var(--soft)}
+.sh-meta span+span::before{content:"/";margin-inline-end:.7em;opacity:.55}
+.sh-title{font-family:var(--f-head);font-size:2.35em;line-height:1.04;margin:.18em 0 .55em}
+.sh-fields{display:flex;flex-wrap:wrap;gap:.7em 1.6em;align-items:flex-end}
+.fld{display:flex;align-items:flex-end;gap:.5em;flex:1 1 8em}
+.fld-name{flex:3 1 14em}
+.fld-l{font-size:.78em;font-weight:600;white-space:nowrap;letter-spacing:.02em}
+.fld-line{flex:1;min-width:3em;height:1.6em;border-bottom:var(--rule-w,1.2px) solid var(--line-strong)}
+.fld-score{flex:0 0 auto}
+.fld-score .fld-line{flex:none;width:2.8em}
+.fld-of{font-family:var(--f-num);font-weight:600}
+.sh-instr{margin-top:1em;font-size:1em}
+
+.key-head{flex:none;margin-bottom:1.4em}
+.kh-tag{display:flex;flex-wrap:wrap;gap:.6em;font-size:.74em;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:var(--accent)}
+.kh-tag span+span{color:var(--soft)}
+.kh-title{font-family:var(--f-head);font-size:1.7em;line-height:1.1;margin:.2em 0 .3em}
+.kh-meta{display:flex;flex-wrap:wrap;gap:.4em 1.2em;font-size:.82em;color:var(--soft)}
+.page-key .page-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-content:start;gap:1.3em 1.8em;font-size:.9em}
+.key-wide{grid-column:1/-1}
+
+.sec-head{display:flex;align-items:flex-start;gap:.65em;margin-bottom:.75em}
+.sec-no{flex:none;font-family:var(--f-num);font-weight:700;line-height:1;display:inline-grid;place-items:center}
+.sec-titles{flex:1;min-width:0}
+.sec-title{font-family:var(--f-head);font-size:1.2em;line-height:1.2}
+.sec-title[data-cont]::after{content:" · " attr(data-cont);font-weight:400;font-size:.75em;color:var(--soft)}
+.sec-instr{font-size:.94em;color:var(--soft);margin-top:.12em}
+.sec-pts{flex:none;font-family:var(--f-num);font-size:.78em;color:var(--soft);padding-top:.2em}
+.q-n{flex:none;display:inline-block;min-width:1.55em;font-family:var(--f-num);font-weight:700;font-size:.82em;color:var(--accent)}
+.ans-box{display:inline-block;flex:none;width:2.7em;height:1.75em;border:var(--rule-w,1.2px) solid var(--line-strong);border-radius:var(--box-r,.3em);background:var(--box);vertical-align:middle}
+.math{white-space:nowrap}
+.op{color:var(--accent);font-weight:600}
+
+.ar{list-style:none;display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:1em 1.4em}
+.ar-item{display:flex;align-items:center;gap:.3em;font-family:var(--f-num);font-size:1.28em;font-variant-numeric:tabular-nums}
+.ar-item .q-n{font-size:.6em}
+.ar-row .ans-box{margin-inline-start:.3em}
+.ar-column .ar-item{align-items:flex-start;justify-content:center}
+.ar-stack{display:inline-flex;flex-direction:column;align-items:flex-end;width:var(--w);font-size:1.12em;line-height:1.2}
+.ar-bot{display:flex;justify-content:space-between;width:100%;border-bottom:2px solid var(--ink);padding-bottom:.08em}
+.ar-ans{width:100%;height:1.45em;margin-top:.18em;border-radius:.2em;background:var(--box)}
+
+.bank{display:flex;flex-wrap:wrap;gap:.4em .5em;align-items:center;padding:.6em .8em;border:var(--rule-w,1.2px) dashed var(--line-strong);border-radius:var(--box-r,.4em);margin-bottom:.9em}
+.bank-label{font-size:.72em;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--soft);margin-inline-end:.3em}
+.bank-word{padding:.12em .6em;background:var(--tile);border-radius:var(--box-r,.3em)}
+.fb{list-style:none;display:flex;flex-direction:column;gap:.55em}
+.fb-item{display:flex;align-items:baseline;gap:.2em;line-height:2}
+.blank{display:inline-block;width:var(--len);height:1em;margin:0 .25em;border-bottom:var(--rule-w,1.2px) solid var(--ink);vertical-align:baseline}
+
+.mt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 4em}
+.mt ol{list-style:none;display:flex;flex-direction:column;gap:.5em}
+.mt li{display:flex;align-items:center;gap:.5em;min-height:2.3em;padding:.25em .75em;border:var(--rule-w,1.2px) solid var(--line);border-radius:var(--box-r,.4em);background:var(--tile)}
+.mt-text{flex:1;min-width:0}
+.mt-dot{flex:none;width:.62em;height:.62em;border-radius:50%;background:var(--accent)}
+.q-l{flex:none;min-width:1.2em;font-family:var(--f-num);font-weight:700;color:var(--accent)}
+
+.mc{list-style:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1em 2em}
+.mc.mc-1col{grid-template-columns:minmax(0,1fr)}
+.mc-q{display:flex;align-items:baseline;gap:.2em;font-weight:600;margin-bottom:.4em}
+.mc-choices{list-style:none;display:flex;flex-wrap:wrap;gap:.35em 1.2em;padding-inline-start:1.55em}
+.mc-choices li{display:flex;align-items:center;gap:.45em}
+.bubble{flex:none;display:inline-grid;place-items:center;width:1.6em;height:1.6em;border-radius:50%;border:var(--rule-w,1.2px) solid var(--line-strong);font-family:var(--f-num);font-size:.78em;font-weight:700}
+
+.ws{display:flex;gap:1.6em;align-items:flex-start}
+.ws-grid{flex:none;display:block;width:min(64%,calc(var(--n)*2em));height:auto}
+.ws-frame{fill:var(--tile);stroke:var(--line-strong);stroke-width:.5}
+.ws-l{font-family:var(--f-grid);font-size:6.1px;font-weight:600;text-anchor:middle;dominant-baseline:central;fill:var(--ink)}
+.ws-hit{stroke:var(--hit);stroke-width:7.6;stroke-linecap:round;opacity:.6}
+.ws-words{flex:1;min-width:0}
+.ws-label{font-size:.72em;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--soft);margin-bottom:.6em}
+.ws-words ul{list-style:none;display:flex;flex-direction:column;gap:.4em}
+.ws-words li{display:flex;align-items:center;gap:.5em;font-size:1.05em}
+.tick{flex:none;width:.9em;height:.9em;border:var(--rule-w,1.2px) solid var(--line-strong);border-radius:.2em}
+.ws-key .ws-grid{width:100%;max-width:22em}
+
+.cw{display:flex;gap:1.6em;align-items:flex-start}
+.cw-grid{flex:none;display:block;width:min(56%,calc(var(--cols)*1.95em));height:auto}
+.cw.cw-stack{flex-direction:column}
+.cw.cw-stack .cw-grid{width:min(100%,calc(var(--cols)*1.95em));align-self:center}
+.cw.cw-stack .cw-clues{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1em 2em;width:100%}
+.cw-cell{fill:var(--cell);stroke:var(--ink);stroke-width:.45}
+.cw-num{font-family:var(--f-num);font-size:2.9px;font-weight:700;fill:var(--ink)}
+.cw-l{font-family:var(--f-grid);font-size:5.8px;font-weight:700;text-anchor:middle;dominant-baseline:central;fill:var(--key)}
+.cw-clues{flex:1;min-width:0;display:flex;flex-direction:column;gap:1em;font-size:.95em}
+.cw-dir{font-family:var(--f-head);font-size:1.05em;margin-bottom:.35em}
+.cw-col ol{list-style:none;display:flex;flex-direction:column;gap:.35em}
+.cw-col li{display:flex;gap:.5em;line-height:1.35}
+.cw-col b{flex:none;min-width:1.4em;font-family:var(--f-num);color:var(--accent)}
+.cw-len{color:var(--soft);font-size:.86em;white-space:nowrap}
+.cw-key .cw-grid{width:100%;max-width:calc(var(--cols)*1.5em)}
+
+.tr{display:flex;flex-direction:column;gap:.8em}
+.tr-row{display:flex;flex-direction:column;gap:.1em}
+.tr-svg{display:block;width:100%;height:auto}
+.tr-top,.tr-desc{stroke:var(--line);stroke-width:.35}
+.tr-mid{stroke:var(--line);stroke-width:.35;stroke-dasharray:2 1.8}
+.tr-base{stroke:var(--accent);stroke-width:.6}
+.tr-text{font-family:var(--f-trace);font-size:22px;fill:none;stroke:var(--trace);stroke-width:.6;stroke-dasharray:1.1 1;stroke-linecap:round;stroke-linejoin:round}
+
+.nl{display:flex;flex-direction:column;gap:.9em}
+.nl-item{display:flex;gap:.3em;align-items:flex-start}
+.nl-body{flex:1;min-width:0}
+.nl-svg{display:block;width:100%;height:auto}
+.nl-axis,.nl-tick{stroke:var(--ink);stroke-width:.7;stroke-linecap:round}
+.nl-arrow{fill:var(--ink)}
+.nl-label{font-family:var(--f-num);font-size:6px;font-weight:600;text-anchor:middle;fill:var(--ink)}
+.nl-fill{fill:var(--key);font-weight:800}
+.nl-box{fill:var(--box);stroke:var(--line-strong);stroke-width:.55}
+.nl-jump{fill:none;stroke:var(--accent);stroke-width:.9;stroke-linecap:round}
+.nl-head{fill:var(--accent)}
+.nl-step{font-family:var(--f-num);font-size:5.4px;font-weight:700;text-anchor:middle;fill:var(--accent)}
+.nl-q{margin-top:.25em;font-family:var(--f-num);font-size:1.15em}
+.nl-q b{color:var(--key)}
+
+.ck{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.1em 1.3em}
+.ck-item{position:relative;display:flex;flex-direction:column;align-items:center;gap:.5em}
+.ck-item .q-n{position:absolute;inset-inline-start:0;top:0}
+.clock{display:block;width:min(100%,8.6em);height:auto}
+.ck-face{fill:var(--clock-face,var(--paper));stroke:var(--ink);stroke-width:2.2}
+.ck-tick{stroke:var(--soft);stroke-width:.7}
+.ck-big{stroke:var(--ink);stroke-width:1.8}
+.ck-num{font-family:var(--f-num);font-size:9.5px;font-weight:700;text-anchor:middle;dominant-baseline:central;fill:var(--ink)}
+.ck-hand{stroke:var(--hand);stroke-linecap:round}
+.ck-hour{stroke-width:4.4}
+.ck-minute{stroke-width:2.6}
+.ck-pin{fill:var(--accent)}
+.ck-write{display:flex;align-items:center;gap:.2em;font-family:var(--f-num);font-size:1.2em;font-weight:700}
+.ck-write .ans-box{width:2em}
+.ck-time{font-family:var(--f-num);font-size:1.25em;font-weight:700}
+.ck-key{grid-template-columns:repeat(4,minmax(0,1fr));gap:.6em}
+.ck-key .clock{width:4.6em}
+.ck-key .ck-time{font-size:.95em;color:var(--key)}
+
+.fr-list{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.1em 1.3em}
+.fr-list.fr-list-bar{grid-template-columns:repeat(2,minmax(0,1fr))}
+.fr-item{position:relative;display:flex;flex-direction:column;align-items:center;gap:.55em}
+.fr-item .q-n{position:absolute;inset-inline-start:0;top:0}
+.fr-pie{display:block;width:min(100%,6em);height:auto}
+.fr-bar{display:block;width:calc(100% - 1.6em);height:auto;margin-inline-start:1.6em}
+.fr-part{fill:var(--paper);stroke:var(--ink);stroke-width:1.5;stroke-linejoin:round}
+.fr-on{fill:var(--shade)}
+.frac{display:inline-flex;flex-direction:column;align-items:center;font-family:var(--f-num);font-weight:700;font-size:1.2em;line-height:1.15}
+.frac>span+span{border-top:2px solid currentColor;padding-top:.08em;min-width:1.5em;text-align:center}
+.frac .ans-box{width:2.1em;height:1.5em;margin:.12em 0}
+.fr-key{grid-template-columns:repeat(4,minmax(0,1fr));gap:.6em}
+.fr-key .fr-pie{width:3.8em}
+.fr-key .frac{font-size:.9em;color:var(--key)}
+
+.key-list{list-style:none;display:flex;flex-direction:column;gap:.35em}
+.key-cols{display:grid;grid-template-columns:repeat(auto-fill,minmax(9em,1fr));gap:.3em 1em}
+.key-list li{display:flex;align-items:baseline;gap:.3em;min-width:0}
+.key-list b,.key-fill{color:var(--key);font-weight:700}
+.key-list .frac{font-size:.95em;vertical-align:middle}
+.key-note{color:var(--soft)}
+.page-key .sec-head{margin-bottom:.5em}
+.page-key .sec-title{font-size:1.02em}
+.page-key .sec-instr{display:none}
+
+.previews{display:flex;flex-wrap:wrap;gap:28px;justify-content:center;align-items:flex-start}
+.preview{display:flex;flex-direction:column;align-items:center;gap:12px;zoom:.54}
+.preview figcaption{font:500 22px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;color:#26282c}
+.preview figcaption span{color:#5f6368;font-weight:400}
+
+.doc.dx{--f-body:"Lexend","Noto Naskh Arabic",system-ui,sans-serif;--f-head:"Lexend","Noto Naskh Arabic",system-ui,sans-serif;--f-num:"Lexend",system-ui,sans-serif;--f-grid:"Lexend","Noto Naskh Arabic",system-ui,sans-serif;
+  --paper:#fbf5e2;--paper-art:none;--ink:#1f2328;--soft:#4a4f57;--tile:#f3ead0;--box:#fffdf6;--cell:#fffdf6;--clock-face:#fffdf6;
+  --line:#cfc6ab;--line-strong:#1f2328;--accent:#0b5cad;--key:#0b5cad;--shade:#f2c14e;--hit:#f2c14e;--hand:#1f2328;--trace:#6b7079}
+.doc.dx .page{line-height:1.65;letter-spacing:.035em;word-spacing:.14em;text-align:start}
+.doc.dx *{font-style:normal!important;text-transform:none!important}
+.doc.dx .fb-item{line-height:2.2}
+
+@media print{
+  html,body{background:none}
+  body{display:block;padding:0}
+  .doc,.part{display:block}
+  .page{box-shadow:none;break-after:page;margin:0}
+  .doc>.part:last-child>.page:last-child{break-after:auto}
+  .previews{display:block}
+}
+
+.theme-chalkboard{--paper:#1e3a2d;--paper-art:radial-gradient(ellipse 60% 40% at 18% 12%,rgba(255,255,255,.07),transparent 70%),radial-gradient(ellipse 50% 35% at 85% 78%,rgba(255,255,255,.06),transparent 70%),radial-gradient(ellipse 40% 30% at 70% 30%,rgba(255,255,255,.035),transparent 70%);--ink:#f4f1e6;--soft:#c3d1c6;--line:rgba(244,241,230,.4);--line-strong:#f4f1e6;--accent:#ffd866;--pink:#ff9fb4;--tile:rgba(255,255,255,.06);
+  --box:rgba(255,255,255,.04);--cell:rgba(255,255,255,.05);--shade:#ffd866;--hit:#ff9fb4;--hand:#f4f1e6;--trace:#dfe6dd;--key:#ffd866;--clock-face:rgba(255,255,255,.05);
+  --f-head:"Cabin Sketch","Noto Naskh Arabic","Chalkboard SE",system-ui,sans-serif;--f-body:"Patrick Hand","Noto Naskh Arabic","Chalkboard SE",system-ui,sans-serif;
+  --f-num:"Patrick Hand","Noto Naskh Arabic","Chalkboard SE",system-ui,sans-serif;--f-grid:"Patrick Hand","Noto Naskh Arabic",system-ui,sans-serif;--f-trace:"Andika","Noto Naskh Arabic",system-ui,sans-serif;
+  --pad-t:14mm;--pad-x:16mm;--pad-b:10.5mm;--gap:1.3em;--rule-w:1.4px;--box-r:.35em;--fs-k:1}
+.theme-chalkboard.dx{--pink:#a3324f}
+.theme-chalkboard .page{line-height:1.32;box-shadow:inset 0 0 0 5.5mm #7a4b29,inset 0 0 0 6.2mm #573418,inset 0 0 0 7mm rgba(0,0,0,.22),0 16px 40px rgba(0,0,0,.25)}
+.theme-chalkboard .page::after{content:"";position:absolute;left:16%;right:16%;bottom:5.5mm;height:2.2mm;background:#8b5a33;border-radius:1mm 1mm 0 0}
+.theme-chalkboard .sh-meta{color:var(--pink);font-family:var(--f-body);font-size:.9em;letter-spacing:.1em}
+.theme-chalkboard .sh-title{font-weight:700;font-size:2.7em;line-height:1}
+.theme-chalkboard .sheet-head{padding-bottom:.9em;border-bottom:1.6px dashed var(--line)}
+.theme-chalkboard .fld-l{font-size:.95em;color:var(--accent)}
+.theme-chalkboard .fld-line{border-bottom-style:dashed}
+.theme-chalkboard .sec-no{width:1.8em;height:1.8em;border:1.6px solid var(--accent);border-radius:50%;color:var(--accent);font-size:1.05em;font-family:var(--f-head)}
+.theme-chalkboard .sec-title{font-weight:700;font-size:1.32em}
+.theme-chalkboard .ans-box{border-style:dashed}
+.theme-chalkboard .ar-bot{border-bottom-color:var(--ink)}
+.theme-chalkboard .ws-l{font-weight:400;font-size:6.6px}
+.theme-chalkboard .ws-hit{opacity:.5}
+.theme-chalkboard .cw-cell{stroke:var(--ink);stroke-width:.5}
+.theme-chalkboard .fr-part{stroke:var(--ink);fill:var(--box)}
+.theme-chalkboard .fr-on{fill:var(--shade)}
+.theme-chalkboard .ck-face{stroke:var(--ink)}
+.theme-chalkboard .mt li{border-style:dashed}
+.theme-chalkboard .kh-tag{color:var(--pink)}
+.theme-chalkboard .kh-title{font-weight:700;font-size:2em}
+.theme-chalkboard .key-head{border-bottom:1.6px dashed var(--line);padding-bottom:.8em}
+.theme-chalkboard .page-foot{font-size:.78em;padding-bottom:2.5mm}
+
+</style>
+</head>
+<body>
+<div class="doc theme-chalkboard dx"><div class="part" data-part="sheet" data-cont="continued"><article class="page page-sheet"><header class="sheet-head"><p class="sh-meta"><span dir="auto">Maths</span><span dir="auto">Year 4 · Maple Group</span></p><h1 class="sh-title" dir="auto">Times and share</h1><div class="sh-fields"><div class="fld fld-name"><span class="fld-l">Name</span><span class="fld-line"></span></div><div class="fld fld-date"><span class="fld-l">Date</span><span class="fld-line"></span></div><div class="fld fld-score"><span class="fld-l">Score</span><span class="fld-line"></span><span class="fld-of" dir="ltr">/ 19</span></div></div><p class="sh-instr" dir="auto">Multiply, then share. Every sharing answer is a whole number.</p></header><div class="page-body"><section class="sec kind-arithmetic"><header class="sec-head"><span class="sec-no">1</span><div class="sec-titles"><h2 class="sec-title" dir="auto">Multiply</h2></div><span class="sec-pts" dir="ltr">/9</span></header><div class="sec-body"><ol class="ar ar-row" data-split style="--cols:3"><li class="ar-item"><span class="q-n">1</span><span class="math" dir="ltr">4 <span class="op">×</span> 7 <span class="op">=</span></span><span class="ans-box"></span></li><li class="ar-item"><span class="q-n">2</span><span class="math" dir="ltr">5 <span class="op">×</span> 6 <span class="op">=</span></span><span class="ans-box"></span></li><li class="ar-item"><span class="q-n">3</span><span class="math" dir="ltr">5 <span class="op">×</span> 10 <span class="op">=</span></span><span class="ans-box"></span></li><li class="ar-item"><span class="q-n">4</span><span class="math" dir="ltr">2 <span class="op">×</span> 7 <span class="op">=</span></span><span class="ans-box"></span></li><li class="ar-item"><span class="q-n">5</span><span class="math" dir="ltr">4 <span class="op">×</span> 2 <span class="op">=</span></span><span class="ans-box"></span></li><li class="ar-item"><span class="q-n">6</span><span class="math" dir="ltr">5 <span class="op">×</span> 2 <span class="op">=</span></span><span class="ans-box"></span></li><li class="ar-item"><span class="q-n">7</span><span class="math" dir="ltr">4 <span class="op">×</span> 3 <span class="op">=</span></span><span class="ans-box"></span></li><li class="ar-item"><span class="q-n">8</span><span class="math" dir="ltr">5 <span class="op">×</span> 3 <span class="op">=</span></span><span class="ans-box"></span></li><li class="ar-item"><span class="q-n">9</span><span class="math" dir="ltr">9 <span class="op">×</span> 6 <span class="op">=</span></span><span class="ans-box"></span></li></ol></div></section>
+<section class="sec kind-arithmetic"><header class="sec-head"><span class="sec-no">2</span><div class="sec-titles"><h2 class="sec-title" dir="auto">Share equally</h2></div><span class="sec-pts" dir="ltr">/6</span></header><div class="sec-body"><ol class="ar ar-row" data-split style="--cols:3"><li class="ar-item"><span class="q-n">1</span><span class="math" dir="ltr">35 <span class="op">÷</span> 5 <span class="op">=</span></span><span class="ans-box"></span></li><li class="ar-item"><span class="q-n">2</span><span class="math" dir="ltr">30 <span class="op">÷</span> 10 <span class="op">=</span></span><span class="ans-box"></span></li><li class="ar-item"><span class="q-n">3</span><span class="math" dir="ltr">40 <span class="op">÷</span> 4 <span class="op">=</span></span><span class="ans-box"></span></li><li class="ar-item"><span class="q-n">4</span><span class="math" dir="ltr">12 <span class="op">÷</span> 2 <span class="op">=</span></span><span class="ans-box"></span></li><li class="ar-item"><span class="q-n">5</span><span class="math" dir="ltr">45 <span class="op">÷</span> 9 <span class="op">=</span></span><span class="ans-box"></span></li><li class="ar-item"><span class="q-n">6</span><span class="math" dir="ltr">63 <span class="op">÷</span> 9 <span class="op">=</span></span><span class="ans-box"></span></li></ol></div></section>
+<section class="sec kind-number-line"><header class="sec-head"><span class="sec-no">3</span><div class="sec-titles"><h2 class="sec-title" dir="auto">Count in fours</h2><p class="sec-instr" dir="auto">Fill in the missing numbers.</p></div><span class="sec-pts" dir="ltr">/4</span></header><div class="sec-body"><div class="nl" data-split><div class="nl-item"><span class="q-n">1</span><div class="nl-body"><svg class="nl-svg" viewBox="0 0 240 29" style="--h:29" role="img" aria-label="0 – 40"><line class="nl-axis" x1="4" y1="12" x2="236" y2="12"/><path class="nl-arrow" d="M4 12l4 -2.6v5.2z M236 12l-4 -2.6v5.2z"/><line class="nl-tick" x1="12" y1="8.6" x2="12" y2="15.4"/><text class="nl-label" x="12" y="23">0</text><line class="nl-tick" x1="33.6" y1="8.6" x2="33.6" y2="15.4"/><text class="nl-label" x="33.6" y="23">4</text><line class="nl-tick" x1="55.2" y1="8.6" x2="55.2" y2="15.4"/><rect class="nl-box" x="48.7" y="17.4" width="13" height="9" rx="1.4"/><line class="nl-tick" x1="76.8" y1="8.6" x2="76.8" y2="15.4"/><text class="nl-label" x="76.8" y="23">12</text><line class="nl-tick" x1="98.4" y1="8.6" x2="98.4" y2="15.4"/><text class="nl-label" x="98.4" y="23">16</text><line class="nl-tick" x1="120" y1="8.6" x2="120" y2="15.4"/><rect class="nl-box" x="113.5" y="17.4" width="13" height="9" rx="1.4"/><line class="nl-tick" x1="141.6" y1="8.6" x2="141.6" y2="15.4"/><text class="nl-label" x="141.6" y="23">24</text><line class="nl-tick" x1="163.2" y1="8.6" x2="163.2" y2="15.4"/><rect class="nl-box" x="156.7" y="17.4" width="13" height="9" rx="1.4"/><line class="nl-tick" x1="184.8" y1="8.6" x2="184.8" y2="15.4"/><text class="nl-label" x="184.8" y="23">32</text><line class="nl-tick" x1="206.4" y1="8.6" x2="206.4" y2="15.4"/><rect class="nl-box" x="199.9" y="17.4" width="13" height="9" rx="1.4"/><line class="nl-tick" x1="228" y1="8.6" x2="228" y2="15.4"/><text class="nl-label" x="228" y="23">40</text></svg></div></div></div></div></section></div><footer class="page-foot"><span dir="auto">Riverside Learning Centre</span><span class="page-no" dir="ltr"></span></footer></article></div><div class="part" data-part="key" data-cont="continued"><article class="page page-key"><header class="key-head"><p class="kh-tag"><span>Answer key</span><span>Teacher copy</span></p><h1 class="kh-title" dir="auto">Times and share</h1><p class="kh-meta"><span dir="auto">Maths</span><span dir="auto">Year 4 · Maple Group</span><span>Score <bdi>/ 19</bdi></span></p></header><div class="page-body"><section class="sec key-sec kind-arithmetic"><header class="sec-head"><span class="sec-no">1</span><div class="sec-titles"><h2 class="sec-title" dir="auto">Multiply</h2></div></header><div class="sec-body"><ol class="key-list key-cols"><li><span class="q-n">1</span><span class="math" dir="ltr">4 × 7 = <b>28</b></span></li><li><span class="q-n">2</span><span class="math" dir="ltr">5 × 6 = <b>30</b></span></li><li><span class="q-n">3</span><span class="math" dir="ltr">5 × 10 = <b>50</b></span></li><li><span class="q-n">4</span><span class="math" dir="ltr">2 × 7 = <b>14</b></span></li><li><span class="q-n">5</span><span class="math" dir="ltr">4 × 2 = <b>8</b></span></li><li><span class="q-n">6</span><span class="math" dir="ltr">5 × 2 = <b>10</b></span></li><li><span class="q-n">7</span><span class="math" dir="ltr">4 × 3 = <b>12</b></span></li><li><span class="q-n">8</span><span class="math" dir="ltr">5 × 3 = <b>15</b></span></li><li><span class="q-n">9</span><span class="math" dir="ltr">9 × 6 = <b>54</b></span></li></ol></div></section>
+<section class="sec key-sec kind-arithmetic"><header class="sec-head"><span class="sec-no">2</span><div class="sec-titles"><h2 class="sec-title" dir="auto">Share equally</h2></div></header><div class="sec-body"><ol class="key-list key-cols"><li><span class="q-n">1</span><span class="math" dir="ltr">35 ÷ 5 = <b>7</b></span></li><li><span class="q-n">2</span><span class="math" dir="ltr">30 ÷ 10 = <b>3</b></span></li><li><span class="q-n">3</span><span class="math" dir="ltr">40 ÷ 4 = <b>10</b></span></li><li><span class="q-n">4</span><span class="math" dir="ltr">12 ÷ 2 = <b>6</b></span></li><li><span class="q-n">5</span><span class="math" dir="ltr">45 ÷ 9 = <b>5</b></span></li><li><span class="q-n">6</span><span class="math" dir="ltr">63 ÷ 9 = <b>7</b></span></li></ol></div></section>
+<section class="sec key-sec kind-number-line key-wide"><header class="sec-head"><span class="sec-no">3</span><div class="sec-titles"><h2 class="sec-title" dir="auto">Count in fours</h2><p class="sec-instr" dir="auto">Fill in the missing numbers.</p></div></header><div class="sec-body"><div class="nl nl-key"><div class="nl-item"><span class="q-n">1</span><div class="nl-body"><svg class="nl-svg" viewBox="0 0 240 29" style="--h:29" role="img" aria-label="0 – 40"><line class="nl-axis" x1="4" y1="12" x2="236" y2="12"/><path class="nl-arrow" d="M4 12l4 -2.6v5.2z M236 12l-4 -2.6v5.2z"/><line class="nl-tick" x1="12" y1="8.6" x2="12" y2="15.4"/><text class="nl-label" x="12" y="23">0</text><line class="nl-tick" x1="33.6" y1="8.6" x2="33.6" y2="15.4"/><text class="nl-label" x="33.6" y="23">4</text><line class="nl-tick" x1="55.2" y1="8.6" x2="55.2" y2="15.4"/><text class="nl-label nl-fill" x="55.2" y="23">8</text><line class="nl-tick" x1="76.8" y1="8.6" x2="76.8" y2="15.4"/><text class="nl-label" x="76.8" y="23">12</text><line class="nl-tick" x1="98.4" y1="8.6" x2="98.4" y2="15.4"/><text class="nl-label" x="98.4" y="23">16</text><line class="nl-tick" x1="120" y1="8.6" x2="120" y2="15.4"/><text class="nl-label nl-fill" x="120" y="23">20</text><line class="nl-tick" x1="141.6" y1="8.6" x2="141.6" y2="15.4"/><text class="nl-label" x="141.6" y="23">24</text><line class="nl-tick" x1="163.2" y1="8.6" x2="163.2" y2="15.4"/><text class="nl-label nl-fill" x="163.2" y="23">28</text><line class="nl-tick" x1="184.8" y1="8.6" x2="184.8" y2="15.4"/><text class="nl-label" x="184.8" y="23">32</text><line class="nl-tick" x1="206.4" y1="8.6" x2="206.4" y2="15.4"/><text class="nl-label nl-fill" x="206.4" y="23">36</text><line class="nl-tick" x1="228" y1="8.6" x2="228" y2="15.4"/><text class="nl-label" x="228" y="23">40</text></svg></div></div></div></div></section></div><footer class="page-foot"><span dir="auto">Riverside Learning Centre</span><span class="page-no" dir="ltr"></span></footer></article></div></div>
+<script>(function(){var saved=[];
+function over(b){return b.scrollHeight>b.clientHeight+1;}
+function shell(src){var p=src.cloneNode(false);p.classList.add('cont');var b=src.querySelector('.page-body').cloneNode(false);p.appendChild(b);var f=src.querySelector('.page-foot');if(f)p.appendChild(f.cloneNode(true));return p;}
+function shrink(sec,b){var s=1;while(over(b)&&s>0.62){s=Math.round((s-0.04)*100)/100;sec.style.fontSize=s+'em';}}
+function flow(part){var first=part.querySelector('.page'),page=first,bad=0,b0=first.querySelector('.page-body'),fits=[1,0.96,0.92,0.88,0.84],q,k0=1;
+for(q=0;q<fits.length;q++){part.style.setProperty('--fit',String(fits[q]));if(!over(b0)){k0=fits[q];break;}}
+if(over(b0))part.style.setProperty('--fit','1');part.setAttribute('data-scale',String(over(b0)?1:k0));
+for(var g=0;g<80;g++){var body=page.querySelector('.page-body');if(!over(body))break;
+var kids=[].slice.call(body.children),limit=body.getBoundingClientRect().bottom+0.5,idx=-1,i;
+for(i=0;i<kids.length;i++){if(kids[i].getBoundingClientRect().bottom>limit){idx=i;break;}}
+if(idx<0)idx=kids.length-1;
+var next=shell(first),nb=next.querySelector('.page-body');
+if(idx===0){var sec=kids[0],list=sec.querySelector('[data-split]'),items=list?[].slice.call(list.children):[],cut=-1;
+for(i=1;i<items.length;i++){if(items[i].getBoundingClientRect().bottom>limit){cut=i;break;}}
+if(cut>0){var cl=sec.cloneNode(false),hd=sec.querySelector('.sec-head');if(hd){var h=hd.cloneNode(true);h.classList.add('is-cont');var t=h.querySelector('.sec-title');if(t)t.setAttribute('data-cont',part.getAttribute('data-cont')||'');cl.appendChild(h);}
+var l2=list.cloneNode(false);cl.appendChild(l2);for(i=cut;i<items.length;i++)l2.appendChild(items[i]);nb.appendChild(cl);idx=1;}
+else{for(i=1;i<kids.length;i++)nb.appendChild(kids[i]);shrink(sec,body);if(over(body))bad++;if(!nb.children.length)break;page.after(next);page=next;continue;}}
+for(i=idx;i<kids.length;i++)nb.appendChild(kids[i]);page.after(next);page=next;}
+var pages=part.querySelectorAll('.page');pages.forEach(function(p,k){var n=p.querySelector('.page-no');if(n)n.textContent=(k+1)+' / '+pages.length;if(over(p.querySelector('.page-body')))bad++;});
+part.setAttribute('data-pages',String(pages.length));return bad;}
+function run(){var parts=document.querySelectorAll('.part'),bad=0,total=0;
+parts.forEach(function(p,i){if(saved[i]===undefined)saved[i]=p.innerHTML;else p.innerHTML=saved[i];});
+parts.forEach(function(p){bad+=flow(p);total+=Number(p.getAttribute('data-pages'));});
+var r=document.documentElement,s=document.querySelector('.part[data-part=sheet]'),k=document.querySelector('.part[data-part=key]');
+r.setAttribute('data-pages',String(total));r.setAttribute('data-sheet-pages',s?s.getAttribute('data-pages'):'0');r.setAttribute('data-key-pages',k?k.getAttribute('data-pages'):'0');
+r.setAttribute('data-fit',bad?'overflow':'ok');}
+run();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(run);addEventListener('load',run);addEventListener('beforeprint',run);})();</script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+{
+  "$schema": "../schema/worksheet-md.schema.json",
+  "title": "Science review: Earth, space and matter",
+  "subject": "Science",
+  "level": "Year 7",
+  "instructions": "Use what you know from this term. Write in capital letters.",
+  "seed": 7,
+  "theme": "minimal",
+  "paper": "a4",
+  "header": ["name", "class", "date", "score"],
+  "footer": "Westmere Academy · Science department",
+  "sections": [
+    {
+      "kind": "crossword",
+      "title": "Crossword",
+      "instructions": "Read each clue and fill in the grid.",
+      "entries": [
+        { "word": "gravity", "clue": "The force that pulls objects towards the Earth" },
+        { "word": "oxygen", "clue": "The gas we breathe in to stay alive" },
+        { "word": "earth", "clue": "The third planet from the Sun" },
+        { "word": "moon", "clue": "It orbits the Earth" },
+        { "word": "sun", "clue": "The star at the centre of our solar system" },
+        { "word": "solid", "clue": "Ice is water in this state" },
+        { "word": "gas", "clue": "Steam is water in this state" },
+        { "word": "cell", "clue": "The basic unit of all living things" },
+        { "word": "roots", "clue": "Plant parts that take in water from the soil" },
+        { "word": "magnet", "clue": "It attracts iron and steel" }
+      ]
+    },
+    {
+      "kind": "multiple-choice",
+      "title": "Quick check",
+      "instructions": "Tick one answer for each question.",
+      "questions": [
+        { "question": "Which planet is closest to the Sun?", "choices": ["Mercury", "Venus", "Mars"], "answer": "Mercury" },
+        { "question": "What do plants need to make their food?", "choices": ["Sunlight", "Salt", "Sand"], "answer": "Sunlight" },
+        { "question": "Which of these is a liquid at room temperature?", "choices": ["Iron", "Water", "Oxygen"], "answer": "Water" },
+        { "question": "What unit do we use to measure force?", "choices": ["Newton", "Metre", "Litre"], "answer": "Newton" }
+      ]
+    }
+  ]
+}

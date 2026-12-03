@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "worksheet-md",
+  "displayName": "Worksheet",
+  "version": "0.1.0",
+  "description": "Ask for a worksheet for your class, get a printable page and its answer key. Maths drills, word searches, crosswords, clocks, fractions and more, in five themes, A4 or Letter. Install: /plugin marketplace add isatimur/worksheet-md.",
+  "author": {
+    "name": "Timur Isachenko",
+    "url": "https://github.com/isatimur"
+  },
+  "homepage": "https://isatimur.github.io/worksheet-md/",
+  "repository": "https://github.com/isatimur/worksheet-md",
+  "license": "MIT",
+  "keywords": ["worksheet", "teacher", "education", "printable", "answer-key", "word-search", "crossword", "agent-skill", "claude-code", "claude-skill"]
+}

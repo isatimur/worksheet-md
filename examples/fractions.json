@@ -1,0 +1,34 @@
+{
+  "$schema": "../schema/worksheet-md.schema.json",
+  "title": "Fractions of a whole",
+  "subject": "Maths",
+  "level": "Year 4",
+  "instructions": "The bottom number says how many equal parts. The top number says how many parts we count.",
+  "seed": 44,
+  "theme": "chalkboard",
+  "paper": "a4",
+  "footer": "Room 12 · Mr Lindqvist",
+  "sections": [
+    {
+      "kind": "fraction",
+      "title": "Name the fraction",
+      "instructions": "What fraction of each circle is shaded?",
+      "count": 8,
+      "maxParts": 8,
+      "mode": "name"
+    },
+    {
+      "kind": "fraction",
+      "title": "Shade the bar",
+      "instructions": "Colour in the fraction shown.",
+      "shape": "bar",
+      "mode": "shade",
+      "items": [
+        { "parts": 4, "shaded": 3 },
+        { "parts": 5, "shaded": 2 },
+        { "parts": 6, "shaded": 1 },
+        { "parts": 10, "shaded": 7 }
+      ]
+    }
+  ]
+}
